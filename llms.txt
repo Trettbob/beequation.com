@@ -1,6 +1,6 @@
 # Beequation
 
-> Beequation is a mental maths puzzle game by Trett Labs Limited (UK). Each honeycomb of numbers hides exactly one number that two others add up to (or multiply to); the player finds and taps it. There are two apps: Beequation Kids (ages 5 to 12) and Beequation Pro (teens and adults), plus a free browser version. No ads, no tracking, no personal data collected; free to try, with a monthly or yearly subscription (7-day free trial) or a one-off Lifetime purchase to unlock every level.
+> Beequation is a mental maths puzzle game by Trett Labs Limited (UK). Each honeycomb of numbers hides exactly one number that two others add up to (or multiply to); the player finds and taps it. There are two apps: Beequation Kids (ages 5 to 12) and Beequation Pro (teens and adults), plus a free browser version. No ads; Beequation Kids collects no personal data, and Beequation Pro only uses ad measurement if you say yes; free to try, with a monthly or yearly subscription (7-day free trial) or a one-off Lifetime purchase to unlock every level.
 
 - [Play free online](https://beequation.com/play.html): the browser game, with both the kids and adult versions
 - [How to play](https://beequation.com/how-to-play.html): rules, worked examples and tips
@@ -10,7 +10,7 @@
 - [Mental maths strategies that really work](https://beequation.com/learn/mental-maths-strategies.html): Eight mental maths strategies for adding, subtracting and multiplying in your head, from bridging through 10 to doubling and halving, with worked examples.
 - [A daily maths puzzle for adults](https://beequation.com/learn/daily-maths-puzzle-for-adults.html): Why a short daily number puzzle is a satisfying way to keep your mental arithmetic sharp, and how the Daily Pro, blitz and expert levels in Beequation Pro work.
 - [Support](https://beequation.com/support.html): purchases, players, refunds and resetting progress
-- [Privacy policy](https://beequation.com/privacy.html): the apps collect no personal data
+- [Privacy policy](https://beequation.com/privacy.html): Beequation Kids collects no personal data; Beequation Pro's ad measurement is opt-in
 - [About](https://beequation.com/about.html): who makes Beequation
 
 ## Learn
