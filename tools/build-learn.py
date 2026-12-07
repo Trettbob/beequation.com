@@ -26,6 +26,9 @@ Shortcodes in the body (all plain HTML otherwise):
     <worksheets topic="fractions"/>       worksheet cards from learn-src/worksheets.json (also year="year-3" or ids="a,b")
     <cards>…<card href="/x" title="T" glyph="½" colour="pink">text</card>…</cards>   link cards
     <try/>                                the "practise with Indie" app box
+    <hive facts="mul:7x2..12" rounds="10" title="Play the 7 times table"/>   a playable honeycomb (assets/hive-mini.js);
+                                          puzzles come from learn-src/hives.json (node tools/make-practice-hives.mjs)
+    <timeschart/>                         the 12 × 12 times tables chart; row buttons highlight one table (works without JS)
 
 Run from the repo root: python3 tools/build-learn.py   (then python3 tools/build-langs.py adds the site header, the
 language menu and the flying bee; its Learn mega menu is built from TOPICS, YEARS and learn-src/ too).
@@ -461,7 +464,81 @@ def shortcodes(body, faq, S=None):
         f'<div class="trybox">{indie(96)}<div style="flex:1;min-width:220px"><p class="t">{w["try_title"]}</p>'
         f'<p>{w["try_text"]}</p><div class="go"><a class="btn honey" href="/play.html">{w["try_play"]}</a>'
         f'<a class="btn plain" href="/learn/worksheets/">{w["try_sheets"]}</a></div></div></div>'))
+    body = body.replace('<timeschart/>', TIMES_CHART)
+    if '<hive ' in body:
+        body = re.sub(r'<hive\b([^>]*)/>', hive, body)
+        body += '<script src="/assets/hive-mini.js" defer></script>'
     return body
+
+# ---------- the playable honeycomb ----------
+# shortcut: English words only (Learn pages in other languages don't use <hive> yet); move them to WORDS when they do.
+HIVE_CSS = (
+    '<style>.hivemini { background: #0A0D13; color: #F2F4F8; border-radius: 26px; padding: 22px; margin: 18px 0 26px; max-width: 560px; }'
+    '.hivemini .play-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: #A9B1C2; font-size: 15px; }'
+    '.hivemini h2 { margin: 0; font-size: 20px; color: #F2F4F8; }'
+    '.hivemini .act, .hivemini .eq { color: #FFB020; font-weight: 700; }'
+    '.hm-board { display: block; width: 100%; height: auto; max-height: 380px; margin: 8px auto; touch-action: manipulation; }'
+    '.hm-board .cell { cursor: pointer; } .hm-board .cell, .hm-board .cell:focus { outline: none; }'
+    '.hm-board .cell:focus-visible .face { stroke: #FFB020; stroke-width: 5; stroke-linejoin: round; }'
+    '.hm-board .cell polygon { transition: fill .15s; } .hm-board .cell:hover polygon.face { fill: #2C3446; }'
+    ".hm-board text { pointer-events: none; font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif; font-weight: 600; }"
+    '.hm-board .shake { animation: hm-shake .3s; transform-box: fill-box; transform-origin: center; }'
+    '@keyframes hm-shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }'
+    '@media (prefers-reduced-motion: reduce) { .hm-board .shake { animation: none; } .hm-board .cell polygon { transition: none; } }'
+    '.hivemini .status { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }'
+    '.hivemini .status p { margin: 0; font-size: 17px; } .hivemini .status .eq { font-size: 24px; }'
+    '.hivemini .status .no { display: block; margin-top: 4px; font-size: 15px; color: #A9B1C2; }'
+    '.hivemini .status .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }'
+    '.hm-static ol { margin: 10px 0; } .hm-static summary { cursor: pointer; } .hivemini a { color: #FFD27A; }'
+    '@media (forced-colors: active) { .hm-board polygon { forced-color-adjust: none; } }</style>')
+# shortcut: English words only, like HIVE_CSS above.
+TIMES_CHART = (
+    '<style>.ttchart { overflow-x: auto; margin: 14px 0 8px; }'
+    '.doc .ttchart table { table-layout: auto; overflow-wrap: normal; width: 100%; min-width: 420px; font-size: 15px; margin: 0; }'
+    '.doc .ttchart th, .doc .ttchart td { text-align: center; padding: 6px 3px; border: 1px solid var(--line); }'
+    '.doc .ttchart caption { text-align: left; font-weight: 700; padding: 0 0 8px; }'
+    '.ttchart .sq { background: #FFF6D6; color: #1C1A4A; font-weight: 700; }'
+    '.ttchart .on { background: #8FD3FF; color: #1C1A4A; } .ttchart .sq.on { background: #FFB020; color: #12161F; }'
+    '.ttchart th button { font: inherit; font-weight: 700; min-width: 32px; min-height: 32px; border: 0; border-radius: 8px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }'
+    '.ttchart th button[aria-pressed="true"] { background: #FFB020; color: #12161F; box-shadow: none; }'
+    '@media (prefers-color-scheme: dark) { .ttchart .sq { background: #3A3017; color: #FFF3D1; } }'
+    '@media (forced-colors: active) { .ttchart .on { outline: 3px solid Highlight; outline-offset: -3px; } }</style>'
+    '<div class="ttchart" role="region" aria-labelledby="ttc-cap" tabindex="0"><table><caption id="ttc-cap">Times tables chart, 1 × 1 to 12 × 12</caption>'
+    '<tr><th scope="col">×</th>' + ''.join(f'<th scope="col">{c}</th>' for c in range(1, 13)) + '</tr>' +
+    ''.join(f'<tr><th scope="row">{r}</th>' + ''.join(f'<td{" class=sq" if r == c else ""}>{r * c}</td>' for c in range(1, 13)) + '</tr>'
+            for r in range(1, 13)) + '</table></div>'
+    '<p class="ttc-help" hidden>Tap a number down the left to highlight that times table in its row and its column.</p>'
+    # Row buttons are added here, so without JavaScript the chart is a plain table.
+    "<script>(function(){var t=document.querySelector('.ttchart table');if(!t)return;var rows=t.rows;"
+    "document.querySelector('.ttc-help').hidden=false;"
+    "function mark(n,on){for(var r=1;r<13;r++)for(var c=1;c<13;c++)if(r===n||c===n)rows[r].cells[c].classList.toggle('on',on);}"
+    "for(var r=1;r<13;r++)(function(n){var th=rows[n].cells[0],b=document.createElement('button');b.type='button';b.textContent=n;"
+    "b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Highlight the '+n+' times table');th.textContent='';th.appendChild(b);"
+    "b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';"
+    "t.querySelectorAll('th button[aria-pressed=\"true\"]').forEach(function(x){x.setAttribute('aria-pressed','false');mark(+x.textContent,false);});"
+    "if(on){b.setAttribute('aria-pressed','true');mark(n,true);}});})(r);})();</script>")
+_HIVES = {}
+def hive(m):
+    a = dict(re.findall(r'(\w+)="([^"]*)"', m.group(1)))
+    if not _HIVES: _HIVES.update(json.load(open(os.path.join(SRC, 'hives.json'), encoding='utf-8')))
+    key = f'{a["facts"]}|{a.get("rounds", "10")}'
+    if key not in _HIVES: raise SystemExit(f'no puzzles for <hive facts="{a["facts"]}">: run node tools/make-practice-hives.mjs')
+    P = _HIVES[key]
+    sym = lambda p: '+' if p['op'] == 'add' else '×'
+    verb = 'add up to' if P[0]['op'] == 'add' else 'multiply to'
+    hid = 'hm-' + re.sub(r'[^a-z0-9]+', '-', a['facts'].lower()).strip('-')
+    ask = lambda v: esc(f'Tap the number two others <b class="act">{v}</b>.')
+    combs = ''.join(f'<li>{", ".join(map(str, p["cells"]))}</li>' for p in P)
+    answers = ''.join(f'<li>{p["cells"][p["pair"][0]]} {sym(p)} {p["cells"][p["pair"][1]]} = {p["cells"][p["answer"]]}</li>' for p in P)
+    return (f'{HIVE_CSS}<section class="hivemini" aria-labelledby="{hid}" data-hive-mini data-count="Puzzle {{n}} of {{of}}" '
+            f'data-ask-add="{ask("add up to")}" data-ask-mul="{ask("multiply to")}" data-next="Next puzzle" '
+            f'data-last="Play the full game" data-no="Not that one. Try again." data-href="/play.html">'
+            f'<div class="play-top"><h2 id="{hid}">{esc(a.get("title", "Try one now"))}</h2><span class="hm-count"></span></div>'
+            f'<div class="hm-live" hidden><svg class="hm-board" role="group" aria-label="Puzzle board"></svg>'
+            f'<div class="status" aria-live="polite"><p class="hm-msg"></p><button type="button" class="btn honey hm-next" hidden>Next puzzle</button></div></div>'
+            f'<div class="hm-static"><p>In each honeycomb, find the number two others {verb}. Turn on JavaScript to tap the answers here, '
+            f'or say them out loud.</p><ol>{combs}</ol><details><summary>Show the answers</summary><ol>{answers}</ol></details></div>'
+            f'<script type="application/json">{json.dumps(P, separators=(",", ":"))}</script></section>')
 
 def para(s):
     s = s.strip()
@@ -483,7 +560,8 @@ def crumbs_for(rel, meta, names, S=None):
     S = S or EN
     trail = [(S.w['home'], '/'), (S.w['learn'], '/learn/')]
     parts = ['teachers', PACK] if rel == PACK else rel.split('/')
-    if len(parts) > 1 and parts[-1] != 'index.html':
+    # A folder without its own index page (e.g. number-bonds/ before its hub exists) gets no crumb, so no dead link.
+    if len(parts) > 1 and parts[-1] != 'index.html' and (rel == PACK or parts[0] + '/index.html' in names):
         trail.append((names.get(parts[0] + '/index.html', S.w['sections'].get(parts[0], parts[0])), f'/learn/{parts[0]}/'))
     if rel != 'index.html': trail.append((meta.get('nav', meta['h1']), url_of(rel)))
     return trail
