@@ -5,15 +5,205 @@
     <link>https://beequation.com/blog/</link>
     <description>News, maths ideas and new guides from Beequation.</description>
     <language>en-GB</language>
-    <lastBuildDate>Mon, 19 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate>
     <atom:link href="https://beequation.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title>How to get faster at mental maths: methods and practice</title>
-      <link>https://beequation.com/learn/get-faster-at-mental-maths.html?utm_source=rss</link>
-      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Choose efficient mental maths methods, practise with checked examples and answers, and measure your progress without sacrificing accuracy.</description>
+      <title>Maths resources for deafblind learners</title>
+      <link>https://beequation.com/learn/teachers/deafblind-maths-resources.html?utm_source=rss</link>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Plan deafblind maths activities using tactile objects, braille, familiar routines and optional vibration, with free worksheets and honest game-testing status.</description>
       <dc:creator>Lee Trett</dc:creator>
-      <guid isPermaLink="true">https://beequation.com/learn/get-faster-at-mental-maths.html</guid>
+      <guid isPermaLink="true">https://beequation.com/learn/teachers/deafblind-maths-resources.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Maths games for blind and visually impaired children</title>
+      <link>https://beequation.com/learn/maths-games-for-blind-children.html?utm_source=rss</link>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Practical tactile, spoken and everyday maths games for blind and visually impaired children, with worked examples, answers and accessible resources.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/maths-games-for-blind-children.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Playing Beequation with a braille display: a guide for deafblind players</title>
+      <link>https://beequation.com/learn/play-with-a-braille-display.html?utm_source=rss</link>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>How Beequation's results line, Read all numbers and vibration are intended to support deafblind play, with the untested braille route explained.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/play-with-a-braille-display.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>How to play Beequation with a screen reader</title>
+      <link>https://beequation.com/learn/play-with-a-screen-reader.html?utm_source=rss</link>
+      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
+      <description>A step-by-step guide to Beequation's VoiceOver, TalkBack and browser keyboard controls, including Read all numbers and what remains untested.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/play-with-a-screen-reader.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Making maths tests and checks accessible: access arrangements explained</title>
+      <link>https://beequation.com/learn/teachers/accessible-maths-assessment.html?utm_source=rss</link>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Understand England's KS1, KS2 and multiplication tables check access arrangements, modified formats and timings, with official sources and practice ideas.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/teachers/accessible-maths-assessment.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Free maths resources for home education, Reception to Year 6</title>
+      <link>https://beequation.com/learn/parents/home-education-maths-resources.html?utm_source=rss</link>
+      <pubDate>Thu, 19 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Build a flexible home maths route with free worksheets, worked examples, accessible formats, puzzles and answers from Reception to Year 6.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/parents/home-education-maths-resources.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Free maths worksheets you can adapt: what CC BY 4.0 lets your school do</title>
+      <link>https://beequation.com/learn/teachers/free-maths-worksheets-cc-by.html?utm_source=rss</link>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Copy, adapt and share Beequation's free maths worksheets with clear CC BY 4.0 credit. Includes school examples, credit wording and checked practice.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/teachers/free-maths-worksheets-cc-by.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>An accessible maths ebook: using our EPUB with a screen reader</title>
+      <link>https://beequation.com/learn/accessible-maths-ebook.html?utm_source=rss</link>
+      <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Download our free worksheet EPUB, open it in a free reader, explore picture descriptions and answers, and check speech or braille access together.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/accessible-maths-ebook.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Free SEN maths resources for primary: a SENCO guide to adapting worksheets</title>
+      <link>https://beequation.com/learn/teachers/sen-maths-resources.html?utm_source=rss</link>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Choose free primary maths worksheet formats by need, adapt them under CC BY 4.0, and check access with a worked example and short practice set.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/teachers/sen-maths-resources.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Dyslexia-friendly maths worksheets and how to use them at home</title>
+      <link>https://beequation.com/learn/parents/dyslexia-friendly-maths-worksheets.html?utm_source=rss</link>
+      <pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Find our free Easy Read maths PDFs, compare layouts with your child and use short, clear home routines with worked examples and practice answers.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/parents/dyslexia-friendly-maths-worksheets.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Large print maths worksheets: free, printable, every topic</title>
+      <link>https://beequation.com/learn/large-print-maths-worksheets.html?utm_source=rss</link>
+      <pubDate>Thu, 12 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Find free large-print maths PDFs across the worksheet library, compare layouts, check print settings and choose between A4 large print and A3 enlargement.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/large-print-maths-worksheets.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Tactile maths worksheets: printing on swell paper, step by step</title>
+      <link>https://beequation.com/learn/tactile-maths-worksheets.html?utm_source=rss</link>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Prepare tactile maths pictures using swell paper, a compatible printer and a heater, with settings to check, practical alternatives and worked practice.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/tactile-maths-worksheets.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Braille maths worksheets: free BRF and Unicode files and how to use them</title>
+      <link>https://beequation.com/learn/braille-maths-worksheets.html?utm_source=rss</link>
+      <pubDate>Tue, 10 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Find free braille maths worksheets, understand BRF and Unicode files, and prepare them with a braille reader, QTVI, embosser or compatible display.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/braille-maths-worksheets.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Teaching primary maths to visually impaired pupils: practical classroom ideas</title>
+      <link>https://beequation.com/learn/teachers/maths-for-visually-impaired-pupils.html?utm_source=rss</link>
+      <pubDate>Mon, 09 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Plan accessible primary maths with the pupil and QTVI: tactile models, braille resources, clear layouts, spoken methods and checked classroom practice.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/teachers/maths-for-visually-impaired-pupils.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>8 times table practice sheet, with answers</title>
+      <link>https://beequation.com/learn/worksheets/eight-times-table-practice.html?utm_source=rss</link>
+      <pubDate>Fri, 06 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Print three levels of 8 times table practice for Years 3 to 4, with doubling, mixed facts, missing numbers, puzzles and a separate answer key.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/worksheets/eight-times-table-practice.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Learn the 8 times table with doubling and puzzles</title>
+      <link>https://beequation.com/learn/eight-times-table.html?utm_source=rss</link>
+      <pubDate>Thu, 05 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Help your child learn the 8 times table by doubling three times, spotting useful patterns and solving number puzzles. Includes practice and answers.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/eight-times-table.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Honeycomb number puzzles: solving strategies</title>
+      <link>https://beequation.com/learn/honeycomb-number-puzzle-strategies.html?utm_source=rss</link>
+      <pubDate>Wed, 04 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Solve honeycomb number puzzles with systematic pair checks, bounds, parity and last digits. Includes original verified puzzles and worked answers.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/honeycomb-number-puzzle-strategies.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>Number talks for KS1 and KS2: prompts and examples</title>
+      <link>https://beequation.com/learn/teachers/number-talks.html?utm_source=rss</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Run a number talk with ten ready prompts for Years 1 to 6, three solution routes per prompt, honeycomb discussion tasks and a short check with answers.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/teachers/number-talks.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>How to subtract numbers in your head</title>
+      <link>https://beequation.com/learn/subtract-numbers-in-your-head.html?utm_source=rss</link>
+      <pubDate>Mon, 02 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Subtract mentally using counting up, compensation and nearby tens, then check by adding back. Includes worked examples and practice with answers.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/subtract-numbers-in-your-head.html</guid>
+      <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
+      <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
+    </item>
+    <item>
+      <title>7 times table practice sheet, with answers</title>
+      <link>https://beequation.com/learn/worksheets/seven-times-table-practice.html?utm_source=rss</link>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Print three levels of 7 times table practice, a puzzle sheet and a separate answer key, with worked examples for Years 3 to 4.</description>
+      <dc:creator>Lee Trett</dc:creator>
+      <guid isPermaLink="true">https://beequation.com/learn/worksheets/seven-times-table-practice.html</guid>
       <enclosure url="https://beequation.com/assets/og-image.png" length="55579" type="image/png" />
       <media:content url="https://beequation.com/assets/og-image.png" medium="image" />
     </item>

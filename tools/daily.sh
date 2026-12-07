@@ -65,7 +65,7 @@ python3 tools/build-langs.py --date "$RUN_DATE"
 python3 tools/build-langs.py --check
 heartbeat "Committing generated website content"
 # Stage only sources the queue may publish and output of the two builders.
-git add -A -- '*.html' learn-src learn-i18n learn today sitemap.xml llms.txt
+git add -A -- '*.html' learn-src learn-i18n learn today sitemap.xml llms.txt blog/feed.xml
 if ! git diff --cached --quiet; then
   git commit -m "$MESSAGE"
 fi
