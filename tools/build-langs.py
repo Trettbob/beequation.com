@@ -1093,6 +1093,7 @@ def certificate_page(lang):
         '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
         f'<title>{esc(t["title"])}</title>', f'<meta name="description" content="{esc(t["description"])}">',
         '<meta name="robots" content="noindex">', f'<link rel="canonical" href="{site(lang)}/certificate.html">',
+        '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'name': t['title'], 'url': site(lang) + '/certificate.html', 'inLanguage': HTML_LANG[lang], 'isPartOf': {'@id': site(lang) + '/#website'}, 'publisher': {'@id': MAIN + '/#org'}}, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + '</script>',
         '<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">', '<link rel="icon" href="/favicon.ico">',
         '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">', '<meta name="theme-color" content="#12161F">',
         '<link rel="stylesheet" href="/assets/fonts/fonts.css">', f'<style>{css}{CERT_CSS}</style>', '</head>', '<body>', HEADER_SLOT,
@@ -1326,8 +1327,9 @@ def localise(s, lang, page):
     s = s.replace(f'<meta property="og:url" content="{MAIN}{p}">', f'<meta property="og:url" content="{site(lang)}{p}">')
     s = english_only(s, lang)                 # (the header, added later by chrome(), leaves out Learn and Teachers itself)
     s = re.sub(r'<script type="application/ld\+json">\{"@context":"https://schema.org","@type":"HowTo".*?</script>\n?', '', s, flags=re.S)
-    if page == 'play.html':   # the browser game: its structured data, and its own words (i18n/play/<lang>.js)
-        s = s.replace('"inLanguage":"en-GB"', f'"inLanguage":"{HTML_LANG[lang]}"').replace(f'"url":"{MAIN}/play.html"', f'"url":"{site(lang)}/play.html"')
+    # structured data: this site's page URL, language and WebSite node (the Organization and app @ids stay on beequation.com)
+    s = s.replace('"inLanguage":"en-GB"', f'"inLanguage":"{HTML_LANG[lang]}"').replace(f'"url":"{MAIN}{p}"', f'"url":"{site(lang)}{p}"').replace(f'"@id":"{MAIN}/#website"', f'"@id":"{site(lang)}/#website"')
+    if page == 'play.html':   # the browser game's own words (i18n/play/<lang>.js)
         s = re.sub(r'/\*T\*/.*?/\*/T\*/', lambda m: '/*T*/' + rd(os.path.join('i18n', 'play', f'{lang}.js')).strip() + '/*/T*/', s, count=1, flags=re.S)
     if page == 'index.html':
         def website(m):

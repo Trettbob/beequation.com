@@ -109,24 +109,21 @@ def home_copy(config, words):
 
 
 def structured_data(source, config, label):
-    applications = [
-        {'@type': 'SoftwareApplication', 'name': 'Beequation ' + ('Kids' if name == 'kids' else 'Pro'),
-         'downloadUrl': list(urls(config, name).values())}
-        for name in ['kids', 'pro']]
-    matched = False
+    """Set each app's store links on its MobileApplication node (index.html holds both, by @id)."""
+    found = set()
 
     def update(match):
-        nonlocal matched
         data = json.loads(match.group(1))
         for node in data.get('@graph', [data]):
-            if node.get('@type') in ['WebSite', 'WebApplication']:
-                node['isRelatedTo'] = applications
-                matched = True
+            for name in ['kids', 'pro']:
+                if node.get('@type') == 'MobileApplication' and node.get('@id') == f'https://beequation.com/#{name}-app':
+                    node['downloadUrl'] = node['sameAs'] = list(urls(config, name).values())
+                    found.add(name)
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
     result = re.sub(r'<script type="application/ld\+json">(.*?)</script>', update, source, flags=re.S)
-    if not matched:
-        raise ValueError(f'{label}: no WebSite/WebApplication structured data anchor')
+    if found != {'kids', 'pro'}:
+        raise ValueError(f'{label}: needs a MobileApplication structured data node for each app')
     return result
 
 
@@ -229,7 +226,6 @@ def plan(config, apps_root):
                 old = f'<p class="{css}" style="font-size:13px">${{T.previewNote}}</p>'
                 source = marked(source, 'play-' + name, re.escape(old),
                                 old + '<div class="launch-stores">${LAUNCH_STORES.' + name + '}</div>')
-            source = structured_data(source, config, 'play.html')
         stage(p, before, source)
 
     for name, directory, other in [('kids', 'kids', 'pro'), ('pro', 'adult', 'kids')]:
