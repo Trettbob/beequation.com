@@ -12,6 +12,8 @@
 - [Support](https://beequation.com/support.html): purchases, players, refunds and resetting progress
 - [Privacy policy](https://beequation.com/privacy.html): Beequation Kids collects no personal data; Beequation Pro's ad measurement is opt-in
 - [About](https://beequation.com/about.html): who makes Beequation
+- [Family safety](https://beequation.com/family-safety.html): Beequation Kids for parents: no ads, no accounts, no data collected, no notifications, purchases behind a grown-up check
+- [Editorial policy](https://beequation.com/editorial-policy.html): who makes Beequation, how every puzzle is checked to have exactly one answer, and how the Learn guides are written and corrected
 
 ## Learn
 
