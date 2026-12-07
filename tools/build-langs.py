@@ -860,6 +860,19 @@ PRESS_TEXT = {   # the footer's Press link; it goes to the English press page on
     'ko': '언론 보도', 'in': 'Press', 'hi': 'प्रेस', 'id': 'Pers', 'vi': 'Báo chí', 'th': 'สื่อมวลชน', 'uk': 'Преса',
     'ar': 'الصحافة',
 }
+TRUST_TEXT = {   # the footer's Family safety and Editorial policy links; English pages, linked from every site like Press
+    'en': ('Family safety', 'Editorial policy'), 'fr': ('Sécurité des familles', 'Politique éditoriale'),
+    'es': ('Seguridad familiar', 'Política editorial'), 'de': ('Sicherheit für Familien', 'Redaktionelle Richtlinien'),
+    'pt': ('Segurança para famílias', 'Política editorial'), 'it': ('Sicurezza per le famiglie', 'Politica editoriale'),
+    'nl': ('Veiligheid voor gezinnen', 'Redactioneel beleid'), 'pl': ('Bezpieczeństwo rodzin', 'Polityka redakcyjna'),
+    'sv': ('Trygghet för familjer', 'Redaktionell policy'), 'da': ('Tryghed for familier', 'Redaktionel politik'),
+    'no': ('Trygghet for familier', 'Redaksjonelle retningslinjer'), 'fi': ('Perheiden turvallisuus', 'Toimitusperiaatteet'),
+    'tr': ('Aile güvenliği', 'Yayın ilkeleri'), 'ja': ('ご家族向けの安全情報', '編集方針'), 'ko': ('가족 안전', '편집 방침'),
+    'in': ('Family safety', 'Editorial policy'), 'hi': ('परिवार की सुरक्षा', 'संपादकीय नीति'),
+    'id': ('Keamanan keluarga', 'Kebijakan editorial'), 'vi': ('An toàn cho gia đình', 'Chính sách biên tập'),
+    'th': ('ความปลอดภัยสำหรับครอบครัว', 'นโยบายบรรณาธิการ'), 'uk': ('Безпека для родин', 'Редакційна політика'),
+    'ar': ('أمان العائلة', 'السياسة التحريرية'),
+}
 _ICON = lambda d: f'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{d}</svg>'
 SOCIALS = [   # (name, url, monoline icon)
     ('Instagram', 'https://www.instagram.com/beequationapp', _ICON('<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.3 6.7h.01"/>')),
@@ -937,6 +950,7 @@ def footer(lang):
             f'<div><p class="bqf-h">{esc(tr("Learn"))}</p>' + links(learn_items) + '</div>'
             f'<div><p class="bqf-h">{esc(info_h)}</p>' + links([('/about.html', t['about']), ('/press.html' if lang == 'en' else f'{MAIN}/press.html', PRESS_TEXT.get(lang, 'Press')), ('/support.html', tr('Support')), ('/privacy.html', tr('Privacy')),
                                                              ('/terms.html', tr('Terms')), ('/accessibility.html', tr('Accessibility')),
+                                                             *[(p if lang == 'en' else f'{MAIN}{p}', l) for p, l in zip(('/family-safety.html', '/editorial-policy.html'), TRUST_TEXT.get(lang, TRUST_TEXT['en']))],
                                                              ('/easy-read/how-to-play.html', site_text(lang, 'a11y', A11Y_TEXT)['easy'])]) + '</div>')
     comb = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}">{i}</a></li>' for n, u, i in SOCIALS)
     return (f'<div class="wrap"><footer class="bqf"><div class="bqf-card">'
