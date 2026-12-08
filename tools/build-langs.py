@@ -278,10 +278,10 @@ load();document.addEventListener('bq-consent',load);
 // the /get/ smart links and the store pages. No personal data; 'beacon' so they survive the navigation.
 document.addEventListener('click',function(e){if(!on||!ok()||typeof gtag!=='function'||!e.target.closest)return;var a=e.target.closest('a[href]');if(!a)return;
 var u;try{u=new URL(a.href,location.href);}catch(x){return;}var t=(a.textContent||a.getAttribute('aria-label')||'').replace(/\\s+/g,' ').trim().slice(0,60),here=location.origin+location.pathname,p=u.pathname;
-if(/(^|\\.)beequation\\.com$/.test(u.hostname)&&/\\/play\\.html$/.test(p)){gtag('event','play_click',{link_url:u.href,link_text:t,page_location:here,transport_type:'beacon'});return;}
+if(/(^|\\.)beequation\\.com$/.test(u.hostname)&&/\\/play\\.html$/.test(p)){gtag('event','play_click',{send_to:ID,link_url:u.href,link_text:t,page_location:here,transport_type:'beacon'});return;}
 var store=/(^|\\.)(apps\\.apple\\.com|play\\.google\\.com)$/.test(u.hostname),get=/(^|\\.)beequation\\.com$/.test(u.hostname)&&/^\\/get(\\/|$)/.test(p);if(!store&&!get)return;
 var s=p+u.search,c=a.closest('[data-app]'),app=c?c.getAttribute('data-app'):/kids/i.test(s)?'kids':/\\/get\\/pro|com\\.trettlabs\\.beequation(?!kids)/.test(s)?'pro':'unknown';
-gtag('event','get_click',{link_url:u.href,app:app,link_text:t,page_location:here,transport_type:'beacon'});},true);})();</script><!--/ga-->""".replace('__GA__', GA_ID).replace('__GTM__', GTM_ID)
+gtag('event','get_click',{send_to:ID,link_url:u.href,app:app,link_text:t,page_location:here,transport_type:'beacon'});},true);})();</script><!--/ga-->""".replace('__GA__', GA_ID).replace('__GTM__', GTM_ID)
 CONSENT = """<!--consent--><script>(function(){var T=__CT__,ls;try{ls=window.localStorage;ls.getItem('x');}catch(e){return;}
 var sharedHost=/(^|\\.)beequation\\.com$/.test(location.hostname);
 function saveCookie(value,maxAge){if(!sharedHost)return;try{document.cookie='bq-consent='+value+'; Domain=.beequation.com; Path=/; Max-Age='+maxAge+'; SameSite=Lax; Secure';}catch(e){}}
